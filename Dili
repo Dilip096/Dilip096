@@ -1,0 +1,29 @@
+# File: azure-pipelines.yml
+# Place this file in the root of your GitHub repo
+
+trigger:
+  - main   # Runs pipeline when code is pushed to 'main' branch
+
+pool:
+  vmImage: 'ubuntu-latest'   # Use Microsoft-hosted Linux agent
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '18.x'
+    displayName: 'Install Node.js'
+
+  - script: npm install
+    displayName: 'Install dependencies'
+
+  - script: npm run build
+    displayName: 'Build project'
+
+  - script: npm test
+    displayName: 'Run unit tests'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: 'dist'
+      ArtifactName: 'drop'
+      publishLocation: 'Container'
